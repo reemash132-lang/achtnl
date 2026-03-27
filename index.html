@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACHT.NL | Media Agency</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <img src="logo.png" alt="Acht.nl" class="nav-logo">
+        <div class="nav-right">
+            <ul class="nav-list">
+                <li><a href="#about" data-en="The 8 Pillars" data-nl="De 8 Pijlers">The 8 Pillars</a></li>
+                <li><a href="#services" data-en="Services" data-nl="Diensten">Services</a></li>
+                <li><a href="#contact" data-en="Contact" data-nl="Contact">Contact</a></li>
+            </ul>
+            <div class="lang-switch">
+                <span id="btn-en" class="active">EN</span> | <span id="btn-nl">NL</span>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="shutter-box">
+            <img src="vfsdfs.png" alt="Acht Logo" class="main-shutter">
+            <div class="inner-text">
+                <h1 class="brand-name">ACHT.NL</h1>
+                <p class="brand-subtitle" data-en="MEDIA AGENCY" data-nl="MEDIA AGENTSCHAP">MEDIA AGENCY</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <p class="brand-story" data-en="At Acht.nl, our name is our mission. representing the eight fundamental pillars of visual narrative." 
+           data-nl="Bij Acht.nl is onze naam onze missie. het vertegenwoordigen van de acht fundamentele pijlers van het visuele verhaal.">
+            At Acht.nl, our name is our mission. representing the eight fundamental pillars of visual narrative.
+        </p>
+        <h2 class="section-title" data-en="The 8 Pillars" data-nl="De 8 Pijlers">The 8 Pillars</h2>
+        <div class="pillars-grid">
+            <div class="pillar"><span>1.</span> Sluitertijd</div>
+            <div class="pillar"><span>2.</span> ISO</div>
+            <div class="pillar"><span>3.</span> Diafragma</div>
+            <div class="pillar"><span>4.</span> Belichting</div>
+            <div class="pillar"><span>5.</span> Kleur</div>
+            <div class="pillar"><span>6.</span> Verhaal</div>
+            <div class="pillar"><span>7.</span> Beeldhoek</div>
+            <div class="pillar"><span>8.</span> Toewijding</div>
+        </div>
+    </section>
+
+    <section id="services" class="section dark">
+        <h2 class="section-title" data-en="Services" data-nl="Diensten">Services</h2>
+        <div class="service-box" data-en="Photography & Video" data-nl="Fotografie & Video">Photography & Video</div>
+        <div class="service-box" data-en="Branding & Rebranding" data-nl="Branding & Rebranding">Branding & Rebranding</div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title" data-en="Contact Us" data-nl="Contactformulier">Contact Us</h2>
+        <div class="contact-wrapper">
+            <form class="contact-form">
+                <div class="form-group">
+                    <label data-en="Name" data-nl="Naam">Name</label>
+                    <input type="text" name="name">
+                </div>
+                <div class="form-group">
+                    <label data-en="Email" data-nl="Email">Email</label>
+                    <input type="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label data-en="Phone" data-nl="Telefoonnummer">Phone</label>
+                    <input type="tel" name="phone">
+                </div>
+                <div class="form-group">
+                    <label data-en="Message" data-nl="Bericht">Message</label>
+                    <textarea name="message" rows="5"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" data-en="Send" data-nl="Stuur">Send</button>
+            </form>
+
+            <div class="contact-info">
+                 <div class="c-item"><i class="fa-regular fa-envelope"></i><a href="mailto:achtnl0@gmail.com">achtnl0@gmail.com</a></div>
+                 <div class="c-item"><i class="fa-brands fa-instagram"></i><a href="https://instagram.com/acht.nl">acht.nl</a></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. MOBILE MENU LOGIC
+        const menu = document.querySelector('#mobile-menu');
+        const menuLinks = document.querySelector('.nav-list');
+
+        menu.addEventListener('click', () => {
+            menu.classList.toggle('is-active');
+            menuLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('is-active');
+                menuLinks.classList.remove('active');
+            });
+        });
+
+        // 2. LANGUAGE SWITCHER LOGIC
+        const btnEn = document.getElementById('btn-en');
+        const btnNl = document.getElementById('btn-nl');
+
+        function setLanguage(lang) {
+            // Update Buttons
+            if(lang === 'en') {
+                btnEn.classList.add('active');
+                btnNl.classList.remove('active');
+            } else {
+                btnNl.classList.add('active');
+                btnEn.classList.remove('active');
+            }
+
+            // Find everything with a data-en attribute and swap text
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${lang}`);
+            });
+        }
+
+        btnEn.addEventListener('click', () => setLanguage('en'));
+        btnNl.addEventListener('click', () => setLanguage('nl'));
+    </script>
+</body>
+</html>

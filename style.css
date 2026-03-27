@@ -1,0 +1,226 @@
+/* RESET & BASE */
+body { 
+    margin: 0; background-color: #e6dfcc; color: #121212; 
+    font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+nav {
+    display: flex; justify-content: space-between; align-items: center; 
+    padding: 20px 5%; position: fixed; top: 0; width: 90%; z-index: 2000;
+}
+.nav-logo { height: 30px; }
+.nav-list { display: flex; list-style: none; gap: 20px; }
+.nav-list a { text-decoration: none; color: #121212; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; }
+
+/* THE HERO - THIS IS THE FIX */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.shutter-box {
+    position: relative;
+    width: 400px; /* Force the size of the shutter */
+    max-width: 90vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-shutter {
+    width: 100%;
+    height: auto;
+    animation: spin 3s ease-out forwards;
+}
+
+.inner-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+}
+
+.brand-name {
+    font-size: 2.2rem; /* Kept small enough to stay inside the hole */
+    font-weight: 100;
+    letter-spacing: 10px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.brand-subtitle {
+    font-size: 0.5rem;
+    letter-spacing: 4px;
+    opacity: 0.6;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+/* PILLARS */
+.section { padding: 100px 10%; text-align: center; }
+.section-title { font-size: 1.8rem; font-weight: 200; letter-spacing: 4px; margin-bottom: 50px; text-transform: uppercase; }
+.pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.pillar { background: rgba(255,255,255,0.2); padding: 30px 10px; font-weight: 300; font-size: 0.8rem; border: 1px solid rgba(0,0,0,0.05); text-transform: uppercase; }
+.pillar span { color: #f15e00; font-weight: 600; margin-right: 5px; }
+
+/* CONTACT ALIGNMENT */
+.contact-aligner { display: inline-flex; flex-direction: column; gap: 15px; text-align: left; }
+.c-item { display: flex; align-items: center; }
+.c-item i { width: 40px; color: #f15e00; font-size: 1.2rem; }
+.c-item a { text-decoration: none; color: #121212; font-weight: 300; letter-spacing: 1px; }
+
+/* DARK SECTION */
+.dark { background-color: #121212 !important; color: #e6dfcc; }
+.service-box { border: 1px solid #f15e00; padding: 30px; margin: 10px; display: inline-block; min-width: 200px; font-weight: 200; }
+
+@keyframes spin { from { transform: rotate(-180deg); opacity: 0; } to { transform: rotate(0deg); opacity: 1; } }
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .shutter-box { width: 280px; }
+    .brand-name { font-size: 1.5rem; letter-spacing: 5px; }
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-list { display: none; }
+}
+/* MOBILE HAMBURGER & PANEL */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        cursor: pointer;
+        z-index: 3000;
+        padding: 10px;
+    }
+
+    .bar {
+        display: block;
+        width: 25px;
+        height: 1px; /* Ultra-thin luxury line */
+        margin: 6px auto;
+        background-color: #121212;
+        transition: 0.3s ease-in-out;
+    }
+
+    /* The slide-out panel */
+    .nav-list {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Starts off-screen */
+        flex-direction: column;
+        background-color: #e6dfcc; 
+        width: 100%;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s cubic-bezier(0.77,0.2,0.05,1.0);
+        z-index: 2000;
+        gap: 30px;
+    }
+
+    .nav-list.active {
+        right: 0; /* Slides in */
+    }
+
+    /* Animation: Turns 3 lines into an 'X' */
+    #mobile-menu.is-active .bar:nth-child(2) { opacity: 0; }
+    #mobile-menu.is-active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #mobile-menu.is-active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+/* LANGUAGE SWITCHER */
+.lang-switch {
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-left: 20px;
+    font-weight: 400;
+}
+.lang-switch span { opacity: 0.4; transition: 0.3s; }
+.lang-switch span.active { opacity: 1; font-weight: 700; }
+
+/* CONTACT FORM STYLING */
+.contact-wrapper {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 300;
+}
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background-color: rgba(255,255,255,0.5); /* Semi-transparent white */
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    border-radius: 4px;
+}
+.submit-btn {
+    background-color: #f15e00; /* Your orange */
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+.submit-btn:hover {
+    background-color: #d14d00;
+}
+
+/* Language Switcher Styles */
+.lang-switch span { 
+    cursor: pointer; 
+    opacity: 0.5; 
+    transition: 0.3s;
+}
+
+.lang-switch span.active { 
+    opacity: 1; 
+    font-weight: bold; 
+    color: #f15e00; 
+}
+@media (max-width: 768px) {
+    .nav-list {
+        display: none; 
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: #e6dfcc;
+        
+        /* THIS PART CENTERS EVERYTHING */
+        flex-direction: column;
+        justify-content: center; /* Centers vertically */
+        align-items: center;     /* Centers horizontally */
+        text-align: center;      /* Centers the text inside the links */
+        
+        padding: 0;  /* REMOVE default padding that pushes text to the left */
+        margin: 0;   /* REMOVE default margins */
+        z-index: 1000;
+    }
+
+    .nav-list li {
+        list-style: none; /* Removes any bullet points */
+        width: 100%;      /* Ensures the link area spans the width */
+        margin: 15px 0;   /* Adds spacing between the sentences */
+    }
+
+    .nav-list.active {
+        display: flex; 
+    }
+}
